@@ -1,0 +1,41 @@
+# Gradle & Kotlin caches / build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local SDK path & machine-specific config
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Node / general caches / OS files / logs
+node_modules/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables, secrets & signing keys
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.key
+secrets.properties
+keystore.properties
+
+# Built Android artifacts
+*.apk
+*.aab
+*.ap_
+*.dex

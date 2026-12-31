@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediaFlow</string>
+    <string name="notification_channel_name">Media Downloads &amp; Conversions</string>
+    <string name="notification_channel_description">Shows live progress for active downloads and local media conversions.</string>
+</resources>

@@ -1,0 +1,146 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Resolve release tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+
+      - name: Run unit tests & build release APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleRelease -x lintVitalRelease --no-daemon --stacktrace
+
+      - name: Sign & verify release APKs
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.MEDIAFLOW_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.MEDIAFLOW_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.MEDIAFLOW_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > mediaflow-release.keystore
+          else
+            keytool -genkeypair -noprompt \
+              -keystore mediaflow-release.keystore \
+              -alias mediaflow \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass mediaflow-ci-release \
+              -keypass mediaflow-ci-release \
+              -dname "CN=MediaFlow, O=MediaFlow, C=MA"
+            STORE_PASS="mediaflow-ci-release"
+            KEY_ALIAS="mediaflow"
+            KEY_PASS="mediaflow-ci-release"
+          fi
+
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BUILD_TOOLS="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n1)"
+          OUT_DIR="release-apks"
+          mkdir -p "$OUT_DIR"
+
+          for ABI in arm64-v8a armeabi-v7a x86_64 universal; do
+            SRC="app/build/outputs/apk/release/app-${ABI}-release-unsigned.apk"
+            if [ ! -f "$SRC" ]; then
+              echo "Missing expected APK: $SRC"
+              ls -la app/build/outputs/apk/release/
+              exit 1
+            fi
+            ALIGNED="/tmp/mediaflow-${ABI}-aligned.apk"
+            DEST="${OUT_DIR}/MediaFlow-${TAG}-${ABI}.apk"
+            "$BUILD_TOOLS/zipalign" -p -f 4 "$SRC" "$ALIGNED"
+            "$BUILD_TOOLS/apksigner" sign \
+              --ks mediaflow-release.keystore \
+              --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass "pass:${STORE_PASS}" \
+              --key-pass "pass:${KEY_PASS}" \
+              --out "$DEST" \
+              "$ALIGNED"
+            rm -f "$ALIGNED"
+            "$BUILD_TOOLS/apksigner" verify "$DEST"
+          done
+          rm -f mediaflow-release.keystore
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ROWS=""
+          for ABI in arm64-v8a armeabi-v7a x86_64 universal; do
+            FILE="release-apks/MediaFlow-${TAG}-${ABI}.apk"
+            NAME="MediaFlow-${TAG}-${ABI}.apk"
+            SHA256="$(sha256sum "$FILE" | awk '{print $1}')"
+            SIZE="$(du -h "$FILE" | awk '{print $1}')"
+            ROWS="${ROWS}| \`${NAME}\` | ${SIZE} | \`${SHA256}\` |"$'\n'
+          done
+
+          cat > release-notes.md <<EOF
+          ## MediaFlow ${TAG}
+
+          **MediaFlow** (\`com.mediaflow.downloader\`) is a native Android video & audio downloader powered by bundled \`yt-dlp\` (\`youtubedl-android\`) and an offline local media converter powered by bundled \`FFmpeg\` (\`minSdk 24\` / Android 7.0+).
+
+          ### Highlights
+          - **URL Preview & Video Downloader:** Inspect supported links and download MP4 video (Best, 1080p, 720p, 480p, 360p) or share links directly from the Android Share menu.
+          - **Audio Extraction:** Extract audio to MP3, M4A, or lossless WAV with selectable bitrates (320 / 192 / 128 kbps) and embedded metadata/thumbnails.
+          - **Offline Local Converter:** Pick local video/audio files and transcode on-device using FFmpeg with live progress tracking.
+          - **Persistent Batch Queue:** Room-backed queue & history with foreground service notifications, cancel/retry/open/share actions, and in-app \`yt-dlp\` engine updates.
+
+          ### Which APK should I download?
+          - **\`arm64-v8a\`** *(Recommended)* — Modern 64-bit Android phones and tablets.
+          - **\`armeabi-v7a\`** — Older 32-bit ARM Android devices.
+          - **\`x86_64\`** — Chromebooks and x86_64 emulators.
+          - **\`universal\`** — Works on all architectures (larger file size).
+
+          ### Checksums (SHA-256)
+          | File | Size | SHA-256 |
+          | --- | --- | --- |
+          ${ROWS}
+          EOF
+
+          ASSETS=(
+            "release-apks/MediaFlow-${TAG}-arm64-v8a.apk#MediaFlow ${TAG} — arm64-v8a (Recommended)"
+            "release-apks/MediaFlow-${TAG}-armeabi-v7a.apk#MediaFlow ${TAG} — armeabi-v7a (32-bit ARM)"
+            "release-apks/MediaFlow-${TAG}-x86_64.apk#MediaFlow ${TAG} — x86_64"
+            "release-apks/MediaFlow-${TAG}-universal.apk#MediaFlow ${TAG} — Universal (All ABIs)"
+          )
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+            gh release edit "$TAG" --title "MediaFlow ${TAG}" --notes-file release-notes.md
+          else
+            gh release create "$TAG" \
+              "${ASSETS[@]}" \
+              --target "${GITHUB_SHA}" \
+              --title "MediaFlow ${TAG}" \
+              --notes-file release-notes.md
+          fi

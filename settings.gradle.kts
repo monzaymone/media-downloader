@@ -1,10 +1,10 @@
 pluginManagement {
     repositories {
         google()
-        maven("https://maven.aliyun.com/repository/central")
-        maven("https://maven.aliyun.com/repository/gradle-plugin")
         gradlePluginPortal()
         mavenCentral()
+        maven("https://maven.aliyun.com/repository/central")
+        maven("https://maven.aliyun.com/repository/gradle-plugin")
     }
     resolutionStrategy {
         eachPlugin {
@@ -26,9 +26,9 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        maven("https://maven.aliyun.com/repository/central")
-        maven("https://jitpack.io")
         mavenCentral()
+        maven("https://jitpack.io")
+        maven("https://maven.aliyun.com/repository/central")
     }
 }
 

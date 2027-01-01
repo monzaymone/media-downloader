@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" fill="none">
+  <defs>
+    <!-- Banner backdrop -->
+    <linearGradient id="banner-bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="52%" stop-color="#0B1325"/>
+      <stop offset="100%" stop-color="#111C38"/>
+    </linearGradient>
+
+    <radialGradient id="banner-cyan" cx="220" cy="145" r="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#0D9488" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="banner-violet" cx="1040" cy="215" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="banner-border" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <!-- Wordmark gradient -->
+    <linearGradient id="wordmark-flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="48%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+
+    <!-- Subtle dot grid pattern -->
+    <pattern id="dot-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.06"/>
+    </pattern>
+
+    <!-- Icon gradients -->
+    <linearGradient id="ic-bg-base" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="50%" stop-color="#0C1428"/>
+      <stop offset="100%" stop-color="#141E3E"/>
+    </linearGradient>
+    <radialGradient id="ic-aurora-cyan" cx="26" cy="22" r="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0D9488" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ic-aurora-violet" cx="84" cy="84" r="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.36"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ic-pill-outer" x1="29.0" y1="44.0" x2="34.4" y2="59.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="ic-pill-inner" x1="37.6" y1="32.2" x2="43.6" y2="68.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="46%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="ic-play-prism" x1="48.0" y1="31.2" x2="76.0" y2="58.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D0FE"/>
+      <stop offset="42%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="ic-flow-arrow" x1="56.0" y1="45.5" x2="69.0" y2="75.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="35%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="ic-glass-rim" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#2DD4BF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.24"/>
+    </linearGradient>
+
+    <clipPath id="banner-clip">
+      <rect x="0" y="0" width="1280" height="360" rx="28"/>
+    </clipPath>
+    <clipPath id="ic-squircle">
+      <rect x="0" y="0" width="108" height="108" rx="24"/>
+    </clipPath>
+
+    <filter id="icon-elevation" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#020617" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#2DD4BF" flood-opacity="0.16"/>
+    </filter>
+    <filter id="prism-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.8" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+    <filter id="arrow-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.8" flood-color="#020617" flood-opacity="0.56"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#2DD4BF" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Backdrop layers -->
+    <rect width="1280" height="360" fill="url(#banner-bg)"/>
+    <rect width="1280" height="360" fill="url(#dot-grid)"/>
+    <rect width="1280" height="360" fill="url(#banner-cyan)"/>
+    <rect width="1280" height="360" fill="url(#banner-violet)"/>
+
+    <!-- Decorative right-side geometric echo arcs -->
+    <circle cx="1140" cy="180" r="190" stroke="#A78BFA" stroke-opacity="0.09" stroke-width="1.5" fill="none"/>
+    <circle cx="1140" cy="180" r="250" stroke="#2DD4BF" stroke-opacity="0.06" stroke-width="1.5" fill="none"/>
+    <path d="M980,76 A210,210 0 0,1 1240,120" stroke="#2DD4BF" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Icon mark (188x188 scaled from 108x108) -->
+    <g transform="translate(88, 86)" filter="url(#icon-elevation)">
+      <g transform="scale(1.74074)" clip-path="url(#ic-squircle)">
+        <rect width="108" height="108" fill="url(#ic-bg-base)"/>
+        <rect width="108" height="108" fill="url(#ic-aurora-cyan)"/>
+        <rect width="108" height="108" fill="url(#ic-aurora-violet)"/>
+        <circle cx="54" cy="54" r="35" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="0.7" fill="none"/>
+        <circle cx="54" cy="54" r="45" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="0.7" fill="none"/>
+        <path d="M22,35 A37,37 0 0,1 67,19" stroke="#2DD4BF" stroke-opacity="0.20" stroke-width="0.95" stroke-linecap="round" fill="none"/>
+        <g filter="url(#prism-shadow)">
+          <path d="M31.7,44.0 A2.7,2.7 0 0,1 34.4,46.7 L34.4,56.5 A2.7,2.7 0 0,1 31.7,59.2 A2.7,2.7 0 0,1 29.0,56.5 L29.0,46.7 A2.7,2.7 0 0,1 31.7,44.0 Z" fill="url(#ic-pill-outer)"/>
+          <path d="M40.6,32.2 A3.0,3.0 0 0,1 43.6,35.2 L43.6,65.2 A3.0,3.0 0 0,1 40.6,68.2 A3.0,3.0 0 0,1 37.6,65.2 L37.6,35.2 A3.0,3.0 0 0,1 40.6,32.2 Z" fill="url(#ic-pill-inner)"/>
+          <path d="M48.0,36.2 Q48.0,31.2 52.4,33.4 L74.2,44.0 Q78.8,46.2 74.2,48.4 L69.2,50.8 L69.2,49.0 A6.0,6.0 0 0,0 57.2,49.0 L57.2,56.7 L52.4,59.0 Q48.0,61.2 48.0,56.2 Z" fill="url(#ic-play-prism)"/>
+        </g>
+        <g filter="url(#arrow-glow)">
+          <path d="M59.7,49.0 A3.5,3.5 0 0,1 66.7,49.0 L66.7,61.0 L72.5,61.0 Q76.2,61.0 73.7,63.9 L65.6,73.3 Q63.2,76.0 60.8,73.3 L52.7,63.9 Q50.2,61.0 53.9,61.0 L59.7,61.0 Z" fill="url(#ic-flow-arrow)"/>
+        </g>
+        <rect x="0.75" y="0.75" width="106.5" height="106.5" rx="23.25" stroke="url(#ic-glass-rim)" stroke-width="1.5" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Brand wordmark & subtitle -->
+    <g transform="translate(324, 0)">
+      <rect x="0" y="76" width="168" height="28" rx="14" fill="#2DD4BF" fill-opacity="0.12" stroke="#2DD4BF" stroke-opacity="0.34" stroke-width="1"/>
+      <circle cx="16" cy="90" r="3.5" fill="#2DD4BF"/>
+      <text x="28" y="94.5" font-family="'Inter', 'Liberation Sans', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#5EEAD4">ANDROID • V1.0</text>
+
+      <text x="-2" y="182" font-family="'Inter', 'Liberation Sans', 'Segoe UI', system-ui, sans-serif" font-size="88" font-weight="800" letter-spacing="-2.4">
+        <tspan fill="#F8FAFC">Media</tspan><tspan fill="url(#wordmark-flow)">Flow</tspan>
+      </text>
+
+      <text x="2" y="226" font-family="'Inter', 'Liberation Sans', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="500" letter-spacing="-0.2" fill="#94A3B8">
+        Native Android Video &amp; Audio Downloader • Offline FFmpeg Studio
+      </text>
+
+      <g transform="translate(0, 256)" font-family="'Inter', 'Liberation Sans', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9">
+        <rect x="0" y="0" width="152" height="36" rx="18" fill="#1E293B" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+        <text x="76" y="22.5" text-anchor="middle" fill="#E2E8F0">YT-DLP ENGINE</text>
+
+        <rect x="166" y="0" width="174" height="36" rx="18" fill="#0F4C46" fill-opacity="0.72" stroke="#2DD4BF" stroke-opacity="0.40" stroke-width="1"/>
+        <text x="253" y="22.5" text-anchor="middle" fill="#99F6E4">MP4 • MP3 • WAV</text>
+
+        <rect x="354" y="0" width="170" height="36" rx="18" fill="#3E297A" fill-opacity="0.70" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1"/>
+        <text x="439" y="22.5" text-anchor="middle" fill="#DDD6FE">OFFLINE FFMPEG</text>
+
+        <rect x="538" y="0" width="184" height="36" rx="18" fill="#1E293B" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+        <text x="630" y="22.5" text-anchor="middle" fill="#CBD5E1">JETPACK COMPOSE</text>
+      </g>
+    </g>
+
+    <!-- Crisp banner outer border -->
+    <rect x="1" y="1" width="1278" height="358" rx="27" stroke="url(#banner-border)" stroke-width="2" fill="none"/>
+  </g>
+</svg>

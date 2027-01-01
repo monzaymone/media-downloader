@@ -1,22 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer soft ring -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#2DD4BF"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
-        android:pathData="M54,26 A28,28 0 1,1 26.5,58" />
-    <!-- Downward media flow arrow -->
-    <path
-        android:fillColor="#2DD4BF"
-        android:pathData="M50,33h8v24h9l-13,15l-13,-15h9z" />
-    <!-- Audio wave bars on base -->
-    <path
-        android:fillColor="#A78BFA"
-        android:pathData="M34,75h32a2,2 0 0,1 0,4h-32a2,2 0 0,1 0,-4z" />
+
+    <!-- Outer-left audio pulse pill -->
+    <path android:pathData="M31.7,44.0 A2.7,2.7 0 0,1 34.4,46.7 L34.4,56.5 A2.7,2.7 0 0,1 31.7,59.2 A2.7,2.7 0 0,1 29.0,56.5 L29.0,46.7 A2.7,2.7 0 0,1 31.7,44.0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="29.0"
+                android:startY="44.0"
+                android:endX="34.4"
+                android:endY="59.2">
+                <item android:color="#FFDDD6FE" android:offset="0.0" />
+                <item android:color="#FF7C3AED" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner-left primary audio stem pill -->
+    <path android:pathData="M40.6,32.2 A3.0,3.0 0 0,1 43.6,35.2 L43.6,65.2 A3.0,3.0 0 0,1 40.6,68.2 A3.0,3.0 0 0,1 37.6,65.2 L37.6,35.2 A3.0,3.0 0 0,1 40.6,32.2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="37.6"
+                android:startY="32.2"
+                android:endX="43.6"
+                android:endY="68.2">
+                <item android:color="#FFF5F3FF" android:offset="0.0" />
+                <item android:color="#FFA78BFA" android:offset="0.46" />
+                <item android:color="#FF6D28D9" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Notched play-prism wing -->
+    <path android:pathData="M48.0,36.2 Q48.0,31.2 52.4,33.4 L74.2,44.0 Q78.8,46.2 74.2,48.4 L69.2,50.8 L69.2,49.0 A6.0,6.0 0 0,0 57.2,49.0 L57.2,56.7 L52.4,59.0 Q48.0,61.2 48.0,56.2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="48.0"
+                android:startY="31.2"
+                android:endX="76.0"
+                android:endY="58.5">
+                <item android:color="#FFF5D0FE" android:offset="0.0" />
+                <item android:color="#FFA855F7" android:offset="0.42" />
+                <item android:color="#FF6366F1" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Hero download flow arrow -->
+    <path android:pathData="M59.7,49.0 A3.5,3.5 0 0,1 66.7,49.0 L66.7,61.0 L72.5,61.0 Q76.2,61.0 73.7,63.9 L65.6,73.3 Q63.2,76.0 60.8,73.3 L52.7,63.9 Q50.2,61.0 53.9,61.0 L59.7,61.0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="56.0"
+                android:startY="45.5"
+                android:endX="69.0"
+                android:endY="75.5">
+                <item android:color="#FFCCFBF1" android:offset="0.0" />
+                <item android:color="#FF2DD4BF" android:offset="0.35" />
+                <item android:color="#FF0D9488" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.mediaflow.downloader.data.EngineState
+import com.mediaflow.downloader.ui.components.MediaFlowLogoBadge
 import com.mediaflow.downloader.ui.theme.StatusError
 import com.mediaflow.downloader.ui.theme.StatusSuccess
 
@@ -55,10 +56,16 @@ fun EngineInfoSheet(
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text(
-                text = "MediaFlow Engine & Storage",
-                style = MaterialTheme.typography.titleLarge
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                MediaFlowLogoBadge(size = 38.dp)
+                Text(
+                    text = "MediaFlow Engine & Storage",
+                    style = MaterialTheme.typography.titleLarge
+                )
+            }
 
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo-banner.svg" alt="MediaFlow Banner" width="100%" />
+</p>
+
 # MediaFlow — Android Video & Audio Downloader & Offline Media Converter
 
 **MediaFlow** (`com.mediaflow.downloader`) is a native Android application built with Kotlin and Jetpack Compose (Material 3) for downloading video/audio from supported links using bundled `yt-dlp` (`youtubedl-android`) and converting local media files offline with bundled `FFmpeg`.

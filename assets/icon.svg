@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" fill="none">
+  <defs>
+    <!-- Deep obsidian-midnight base gradient -->
+    <linearGradient id="bg-base" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="50%" stop-color="#0C1428"/>
+      <stop offset="100%" stop-color="#141E3E"/>
+    </linearGradient>
+
+    <!-- Cyan-teal top-left aurora glow -->
+    <radialGradient id="aurora-cyan" cx="26" cy="22" r="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0D9488" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Electric-violet bottom-right nebula glow -->
+    <radialGradient id="aurora-violet" cx="84" cy="84" r="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.36"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Outer-left audio pulse pill -->
+    <linearGradient id="pill-outer" x1="29.0" y1="44.0" x2="34.4" y2="59.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+
+    <!-- Inner-left primary audio stem pill -->
+    <linearGradient id="pill-inner" x1="37.6" y1="32.2" x2="43.6" y2="68.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="46%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+
+    <!-- Play-prism wing -->
+    <linearGradient id="play-prism" x1="48.0" y1="31.2" x2="76.0" y2="58.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D0FE"/>
+      <stop offset="42%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+
+    <!-- Hero download flow arrow -->
+    <linearGradient id="flow-arrow" x1="56.0" y1="45.5" x2="69.0" y2="75.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="35%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+
+    <!-- Subtle top sheen for glass rim -->
+    <linearGradient id="glass-rim" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="46%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Squircle clipping mask -->
+    <clipPath id="squircle-clip">
+      <rect x="0" y="0" width="108" height="108" rx="24" ry="24"/>
+    </clipPath>
+
+    <!-- Soft ambient shadows (no hard dark outlines) -->
+    <filter id="prism-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.8" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+    <filter id="arrow-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.8" flood-color="#020617" flood-opacity="0.56"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#2DD4BF" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)">
+    <!-- Background layers -->
+    <rect x="0" y="0" width="108" height="108" fill="url(#bg-base)"/>
+    <rect x="0" y="0" width="108" height="108" fill="url(#aurora-cyan)"/>
+    <rect x="0" y="0" width="108" height="108" fill="url(#aurora-violet)"/>
+
+    <!-- Subtle concentric architectural orbital arcs -->
+    <circle cx="54" cy="54" r="35" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="0.7" fill="none"/>
+    <circle cx="54" cy="54" r="45" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="0.7" fill="none"/>
+    <path d="M22,35 A37,37 0 0,1 67,19" stroke="#2DD4BF" stroke-opacity="0.20" stroke-width="0.95" stroke-linecap="round" fill="none"/>
+
+    <!-- Violet audio pills + notched play-prism -->
+    <g filter="url(#prism-shadow)">
+      <!-- Outer-left audio pulse pill -->
+      <path d="M31.7,44.0 A2.7,2.7 0 0,1 34.4,46.7 L34.4,56.5 A2.7,2.7 0 0,1 31.7,59.2 A2.7,2.7 0 0,1 29.0,56.5 L29.0,46.7 A2.7,2.7 0 0,1 31.7,44.0 Z"
+            fill="url(#pill-outer)"/>
+
+      <!-- Inner-left primary audio stem pill -->
+      <path d="M40.6,32.2 A3.0,3.0 0 0,1 43.6,35.2 L43.6,65.2 A3.0,3.0 0 0,1 40.6,68.2 A3.0,3.0 0 0,1 37.6,65.2 L37.6,35.2 A3.0,3.0 0 0,1 40.6,32.2 Z"
+            fill="url(#pill-inner)"/>
+
+      <!-- Notched play-prism (clean negative-space cutout around arrow cap) -->
+      <path d="M48.0,36.2 Q48.0,31.2 52.4,33.4 L74.2,44.0 Q78.8,46.2 74.2,48.4 L69.2,50.8 L69.2,49.0 A6.0,6.0 0 0,0 57.2,49.0 L57.2,56.7 L52.4,59.0 Q48.0,61.2 48.0,56.2 Z"
+            fill="url(#play-prism)"/>
+    </g>
+
+    <!-- Hero download flow arrow with subtle teal glow -->
+    <g filter="url(#arrow-glow)">
+      <path d="M59.7,49.0 A3.5,3.5 0 0,1 66.7,49.0 L66.7,61.0 L72.5,61.0 Q76.2,61.0 73.7,63.9 L65.6,73.3 Q63.2,76.0 60.8,73.3 L52.7,63.9 Q50.2,61.0 53.9,61.0 L59.7,61.0 Z"
+            fill="url(#flow-arrow)"/>
+    </g>
+
+    <!-- Subtle outer glass rim stroke -->
+    <rect x="0.75" y="0.75" width="106.5" height="106.5" rx="23.25" ry="23.25"
+          stroke="url(#glass-rim)" stroke-width="1.5" fill="none"/>
+  </g>
+</svg>

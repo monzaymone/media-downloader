@@ -41,6 +41,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mediaflow.downloader.ui.MainTab
 import com.mediaflow.downloader.ui.MainViewModel
+import com.mediaflow.downloader.ui.components.MediaFlowWordmark
 import com.mediaflow.downloader.ui.screens.ConverterScreen
 import com.mediaflow.downloader.ui.screens.DownloadScreen
 import com.mediaflow.downloader.ui.screens.EngineInfoSheet
@@ -124,14 +125,18 @@ private fun MediaFlowRoot(viewModel: MainViewModel) {
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        text = when (selectedTab) {
-                            MainTab.DOWNLOAD -> "MediaFlow"
-                            MainTab.CONVERTER -> "Converter"
-                            MainTab.QUEUE -> "Queue & History"
-                        },
-                        style = MaterialTheme.typography.titleLarge
-                    )
+                    if (selectedTab == MainTab.DOWNLOAD) {
+                        MediaFlowWordmark()
+                    } else {
+                        Text(
+                            text = when (selectedTab) {
+                                MainTab.DOWNLOAD -> "MediaFlow"
+                                MainTab.CONVERTER -> "Converter"
+                                MainTab.QUEUE -> "Queue & History"
+                            },
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                    }
                 },
                 actions = {
                     IconButton(onClick = { viewModel.setShowEngineSheet(true) }) {

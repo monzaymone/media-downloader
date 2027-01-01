@@ -23,11 +23,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Transform
@@ -59,6 +59,7 @@ import com.mediaflow.downloader.domain.QueueFilter
 import com.mediaflow.downloader.domain.TaskSourceType
 import com.mediaflow.downloader.domain.TaskStatus
 import com.mediaflow.downloader.domain.UrlAndFormatUtils
+import com.mediaflow.downloader.ui.components.MediaFlowLogoBadge
 import com.mediaflow.downloader.ui.theme.StatusError
 import com.mediaflow.downloader.ui.theme.StatusSuccess
 import com.mediaflow.downloader.ui.theme.StatusWarning
@@ -136,8 +137,9 @@ fun QueueHistoryScreen(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    MediaFlowLogoBadge(size = 58.dp)
                     Text(
                         text = if (allTasks.isEmpty()) "Queue is empty" else "No items match this filter",
                         style = MaterialTheme.typography.titleMedium,
@@ -396,7 +398,7 @@ private fun TaskItemCard(
                         }
                         Spacer(modifier = Modifier.width(4.dp))
                         OutlinedButton(onClick = onOpen, shape = RoundedCornerShape(10.dp)) {
-                            Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("Open")
                         }

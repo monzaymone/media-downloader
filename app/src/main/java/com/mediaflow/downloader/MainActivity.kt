@@ -10,12 +10,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Transform
 import androidx.compose.material3.Badge
@@ -36,11 +38,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mediaflow.downloader.ui.MainTab
 import com.mediaflow.downloader.ui.MainViewModel
+import com.mediaflow.downloader.ui.components.MediaFlowLogoBadge
 import com.mediaflow.downloader.ui.components.MediaFlowWordmark
 import com.mediaflow.downloader.ui.screens.ConverterScreen
 import com.mediaflow.downloader.ui.screens.DownloadScreen
@@ -126,16 +131,22 @@ private fun MediaFlowRoot(viewModel: MainViewModel) {
             CenterAlignedTopAppBar(
                 title = {
                     if (selectedTab == MainTab.DOWNLOAD) {
-                        MediaFlowWordmark()
+                        MediaFlowWordmark(badgeSize = 32.dp)
                     } else {
-                        Text(
-                            text = when (selectedTab) {
-                                MainTab.DOWNLOAD -> "MediaFlow"
-                                MainTab.CONVERTER -> "Converter"
-                                MainTab.QUEUE -> "Queue & History"
-                            },
-                            style = MaterialTheme.typography.titleLarge
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            MediaFlowLogoBadge(size = 28.dp)
+                            Text(
+                                text = when (selectedTab) {
+                                    MainTab.DOWNLOAD -> "MediaFlow"
+                                    MainTab.CONVERTER -> "Converter"
+                                    MainTab.QUEUE -> "Queue & History"
+                                },
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -159,7 +170,7 @@ private fun MediaFlowRoot(viewModel: MainViewModel) {
                     val icon = when (tab) {
                         MainTab.DOWNLOAD -> Icons.Rounded.Download
                         MainTab.CONVERTER -> Icons.Rounded.Transform
-                        MainTab.QUEUE -> Icons.Rounded.QueueMusic
+                        MainTab.QUEUE -> Icons.AutoMirrored.Rounded.QueueMusic
                     }
                     NavigationBarItem(
                         selected = selectedTab == tab,

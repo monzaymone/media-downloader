@@ -48,6 +48,7 @@ import com.mediaflow.downloader.domain.AudioBitrate
 import com.mediaflow.downloader.domain.OutputFormat
 import com.mediaflow.downloader.domain.UrlAndFormatUtils
 import com.mediaflow.downloader.ui.ConverterUiState
+import com.mediaflow.downloader.ui.components.MediaFlowLogoBadge
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -97,20 +98,7 @@ fun ConverterScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.size(56.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Transform,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier
-                            .padding(14.dp)
-                            .fillMaxSize()
-                    )
-                }
+                MediaFlowLogoBadge(size = 64.dp)
 
                 Text(
                     text = "Offline Local Media Converter",
